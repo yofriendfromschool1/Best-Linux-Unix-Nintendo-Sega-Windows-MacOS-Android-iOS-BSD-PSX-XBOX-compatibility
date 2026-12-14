@@ -1,118 +1,397 @@
-# 🐧 Best Linux · Windows · macOS Compatibility
+# 🌐 Best Cross-OS Compatibility
 
-> A curated list of the best tools, compatibility layers, and virtual machines for running
-> **Windows apps on Linux**, **Windows/Linux apps on macOS**, and **Linux/macOS apps on Windows**.
+> A curated list of the best **translation layers**, **emulators**, **static recompilers**, **containers**, and **virtual machines** for running apps and games from **any OS on any OS** — covering **Linux, Unix, BSD, Windows, macOS, Android, iOS, PlayStation, Xbox, Nintendo, and Sega**.
 
-Whether you're a gamer, a developer, or just someone who needs *that one* Windows program,
-there's a good chance one of the tools below will do the job.
+Whether you're a gamer, a developer, a reverse engineer, or someone who just needs *that one* app from another platform, this guide covers the best way to run it without switching hardware.
+
+---
+
+## 🧭 Method Legend
+
+| Tag | Meaning |
+|-----|---------|
+| **Translation Layer** | Runs guest binaries natively on the host CPU by translating syscalls/APIs (e.g., Wine, Linuxulator, iDroid, XWine1). Near-native speed. |
+| **Recompilation** | Statically translates a binary from one CPU/OS into a native C/C++ executable for modern platforms (e.g., N64Recomp, XenonRecomp, PS2Recomp). |
+| **Emulation** | Simulates guest hardware (CPU/GPU/peripherals) in software or via JIT (e.g., RPCS3, Dolphin, QEMU, Box64). |
+| **Container / VM** | Runs a guest userland or full kernel inside namespaces or a hypervisor (e.g., Waydroid, WSL 2, KVM, Parallels, UTM). |
+
+---
+
+## 🗺️ Master Host × Guest Matrix
+
+| Guest ↓ / Host → | 🐧 Linux | 🪟 Windows | 🍎 macOS | 🤖 Android | 📱 iOS | 😈 BSD / Unix |
+|---|---|---|---|---|---|---|
+| **🪟 Windows** | Wine / Proton / Bottles / WinApps | Native | CrossOver / Sikarugir / Parallels | Winlator / MiceWine / Mobox | UTM | Wine / bhyve |
+| **🐧 Linux** | Native | WSL 2 / MSYS2 / Cygwin | ELFuse / Docker / UTM | Termux / `proot-distro` / AVF | iSH / a-Shell / UTM | Linuxulator / `compat_linux` / LX Zones |
+| **🍎 macOS** | Darling / OSX-KVM | Darling (WSL) / VM | Native | Experimental (QEMU / VM) | Henge / UTM | bhyve / QEMU |
+| **🤖 Android** | Waydroid / ATL | WSABuilds / Play Games PC | BlueStacks Air / MuMu / AVD | Native | Husk / Andarium | Linuxulator + Waydroid / VM |
+| **📱 iOS** | touchHLE (32-bit) | touchHLE (32-bit) | Native (Apple Silicon) / PlayCover / touchHLE | iDroid / touchHLE | Native | — |
+| **😈 BSD / Unix** | QEMU / `plan9port` | WSL 2 / QEMU | `plan9port` / UTM | Termux + QEMU | UTM | Native |
+| **🎮 PlayStation** | DuckStation / PCSX2 / RPCS3 / shadPS4 / PPSSPP / Vita3K | Same as Linux + PS2Recomp | DuckStation / PCSX2 / RPCS3 / shadPS4 / PPSSPP | DuckStation / PPSSPP / Vita3K / NetherSX2 | PPSSPP / RetroArch / Husk (PS4) | FreeBSD builds (shadPS4 / RetroArch / PPSSPP) |
+| **🟢 Xbox** | xemu / Xenia / XenonRecomp / XWine1 (Wine) | xemu / Xenia / XenonRecomp / XWine1 | xemu / XenonRecomp | xemu (experimental) / XWine1 (via Wine) | — | xemu / QEMU |
+| **🍄 Nintendo** | Dolphin / Cemu / Ryubing / Eden / Azahar / N64Recomp | Same as Linux | Dolphin / Cemu / Ryubing / Eden / Azahar | Dolphin / Eden / Azahar / melonDS / mGBA | Delta / Provenance / DolphiniOS | FreeBSD builds (Eden / Dolphin / RetroArch) |
+| **🦔 Sega** | Flycast / Ymir / ares / BlastEm | Flycast / Ymir / ares / BlastEm | Flycast / Ymir / ares | Flycast / RetroArch | Flycast / Provenance / RetroArch | Ymir / Flycast / RetroArch |
 
 ---
 
 ## 📑 Table of Contents
 
-- [Windows Apps on Linux](#-windows-apps-on-linux)
-  - [Wine & Compatibility Layers](#wine--compatibility-layers)
-  - [Launchers & Managers](#launchers--managers)
-  - [Commercial Solutions](#commercial-solutions)
-  - [Virtual Machines](#virtual-machines)
-  - [Dual Boot](#dual-boot)
-- [macOS Apps on Linux](#-macos-apps-on-linux)
-- [Windows Apps on macOS](#-windows-apps-on-macos)
-- [Linux Apps on macOS](#-linux-apps-on-macos)
-- [Linux & macOS Apps on Windows](#-linux--macos-apps-on-windows)
-- [Quick Recommendations](#-quick-recommendations)
-- [Legal & Ethical Note](#-legal--ethical-note)
-- [Contributing](#-contributing)
+- [🪟 Windows Apps on Other OSes](#-windows-apps-on-other-oses)
+  - [On Linux](#windows-on-linux)
+  - [On macOS](#windows-on-macos)
+  - [On Android](#windows-on-android)
+  - [On iOS](#windows-on-ios)
+  - [On BSD](#windows-on-bsd)
+  - [Legacy Windows (Win16 & DOS)](#legacy-windows-win16--dos)
+- [🐧 Linux Apps on Other OSes](#-linux-apps-on-other-oses)
+  - [On Windows](#linux-on-windows)
+  - [On macOS](#linux-on-macos)
+  - [On Android](#linux-on-android)
+  - [On iOS](#linux-on-ios)
+  - [On BSD & Unix](#linux-on-bsd--unix)
+- [🍎 macOS Apps on Other OSes](#-macos-apps-on-other-oses)
+  - [On Linux & Windows](#macos-on-linux--windows)
+  - [On iOS](#macos-on-ios)
+  - [Classic Mac OS (System 1–9)](#classic-mac-os-system-19)
+- [🤖 Android Apps on Other OSes](#-android-apps-on-other-oses)
+  - [On Linux](#android-on-linux)
+  - [On Windows](#android-on-windows)
+  - [On macOS](#android-on-macos)
+  - [On iOS](#android-on-ios)
+- [📱 iOS Apps on Other OSes](#-ios-apps-on-other-oses)
+  - [On Android](#ios-on-android)
+  - [On macOS](#ios-on-macos)
+  - [On Windows & Linux](#ios-on-windows--linux)
+- [😈 BSD & 🏛️ Unix Compatibility](#-bsd--%EF%B8%8F-unix-compatibility)
+- [🎮 PlayStation (PS1 · PS2 · PS3 · PS4 · PSP · Vita)](#-playstation-ps1--ps2--ps3--ps4--psp--vita)
+- [🟢 Xbox (Original · 360 · One)](#-xbox-original--360--one)
+- [🍄 Nintendo (NES → Switch · GB → 3DS)](#-nintendo-nes--switch--gb--3ds)
+- [🦔 Sega (Master System · Genesis · Saturn · Dreamcast)](#-sega-master-system--genesis--saturn--dreamcast)
+- [🔄 Cross-Architecture Translators & Universal Frontends](#-cross-architecture-translators--universal-frontends)
+- [⚡ Quick Recommendations](#-quick-recommendations)
+- [⚖️ Legal & Ethical Note](#-legal--ethical-note)
+- [🤝 Contributing](#-contributing)
+- [🔗 Related Awesome Lists](#-related-awesome-lists)
 
 ---
 
-## 🪟 Windows Apps on Linux
+## 🪟 Windows Apps on Other OSes
 
-### Wine & Compatibility Layers
+### Windows on Linux
 
-| Tool | Description | Link |
-|------|-------------|------|
-| **Wine** | The foundation of nearly everything here — a compatibility layer that runs Windows apps natively on Linux. | [Download](https://gitlab.winehq.org/wine/wine/-/wikis/Download) |
-| **Winetricks** | Helper script that installs missing DLLs, fonts, and runtime components Wine apps often need. | [GitHub](https://github.com/Winetricks/winetricks) |
-| **Proton** | Valve's Wine fork with extra patches, used by Steam to run Windows games on Linux. | [GitHub](https://github.com/ValveSoftware/Proton) |
-| **ProtonTricks** | Winetricks for Proton prefixes — tweak individual Steam games. | [Flathub](https://flathub.org/en/apps/com.github.Matoking.protontricks) · [GitHub](https://github.com/Matoking/protontricks) |
+#### Translation Layers
+| Tool | Type | Description | Link |
+|------|------|-------------|------|
+| **Wine** | Translation Layer | The foundation of Windows compatibility on Unix-like OSes — translates Win32/Win64 API calls natively. | [Download](https://gitlab.winehq.org/wine/wine/-/wikis/Download) |
+| **Winetricks** | Helper | Installs missing DLLs, fonts, and Visual C++/.NET runtimes into Wine prefixes. | [GitHub](https://github.com/Winetricks/winetricks) |
+| **Proton** | Translation Layer | Valve's Wine fork bundled with DXVK, VKD3D-Proton, and gaming patches. | [GitHub](https://github.com/ValveSoftware/Proton) |
+| **ProtonTricks** | Helper | Winetricks tailored for Steam Proton prefixes. | [Flathub](https://flathub.org/en/apps/com.github.Matoking.protontricks) · [GitHub](https://github.com/Matoking/protontricks) |
 
-### Launchers & Managers
+#### Launchers, Managers & Seamless VMs
+| Tool | Type | Description | Link |
+|------|------|-------------|------|
+| **Bottles** | Manager | Friendly GTK app for managing isolated Wine prefixes ("bottles") with per-app tweaks and Flatpak support. | [usebottles.com](https://usebottles.com/) |
+| **Lutris** | Launcher | All-in-one game manager for Wine, Proton, and console emulators. | [lutris.net](https://lutris.net/) |
+| **Heroic Games Launcher** | Launcher | Open-source launcher for Epic Games, GOG, and Amazon Games with built-in Wine/Proton management. | [GitHub](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher) |
+| **WinBoat** | Container / VM | Runs Windows apps in a containerized Windows VM and integrates windows into your Linux desktop. | [winboat.app](https://www.winboat.app/) |
+| **WinApps** | Container / VM | Seamlessly runs Windows apps (Microsoft Office, Adobe, etc.) via KVM/Docker/VMware as native-looking Linux windows. | [GitHub (original)](https://github.com/Fmstrat/winapps) · [GitHub (org)](https://github.com/winapps-org/winapps) |
+| **CrossOver** | Commercial | CodeWeavers' polished, commercially supported Wine with official app profiles (paid, free trial available). | [codeweavers.com](https://www.codeweavers.com/crossover/) |
 
-| Tool | Description | Link |
-|------|-------------|------|
-| **Bottles** | Friendly GTK app for managing Wine prefixes ("bottles"), with per-app tweaks and Flatpak support. | [usebottles.com](https://usebottles.com/) |
-| **Lutris** | All-in-one game launcher that manages Wine, Proton, and emulators from a single interface. | [lutris.net](https://lutris.net/) |
-| **Heroic Games Launcher** | Open-source launcher for Epic Games, GOG, and Amazon Games on Linux. | [GitHub](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher) |
-| **WinBoat** | Run Windows apps in a containerised Windows VM and integrate them into your Linux desktop. | [winboat.app](https://www.winboat.app/) |
-| **WinApps** | Seamlessly run Windows apps (including Microsoft Office and Adobe) in a KVM/VMware/Docker VM, appearing as native Linux windows. | [GitHub (original)](https://github.com/Fmstrat/winapps) · [GitHub (org)](https://github.com/winapps-org/winapps) |
-
-### Commercial Solutions
-
-| Tool | Description | Link |
-|------|-------------|------|
-| **CrossOver** | CodeWeavers' polished, commercially supported Wine. Excellent app compatibility and official support (paid, free trial available, but pirating is also a choice 1337x, etc.). | [codeweavers.com](https://www.codeweavers.com/crossover/) |
-
-### Virtual Machines
-
-- **VirtualBox** — Free, cross-platform, easiest to set up.
-- **KVM / QEMU** — Near-native performance on Linux; pair with **virt-manager** or **GNOME Boxes** for a GUI.
-- **VMware Workstation** — Free for personal use, great 3D acceleration.
-- **GNOME Boxes** — Simple, user-friendly frontend for KVM.
-
-> 💡 **Tip:** VMs are the most reliable route for demanding Windows software, but expect limited GPU performance unless you set up GPU passthrough.
-
-### Dual Boot
-
-The most compatible option of all — full native performance, but you must reboot to switch OSes.
-Consider it if you need Windows for work, gaming, or hardware-specific software.
+#### Virtual Machines & Dual Boot
+- **KVM / QEMU** (`virt-manager` / **GNOME Boxes**) — Near-native performance; supports VFIO GPU passthrough for full 3D performance.
+- **VMware Workstation** — Free for personal use with strong 3D acceleration.
+- **VirtualBox** — Free, cross-platform, and simple to configure.
+- **Dual Boot** — Maximum compatibility and native GPU/anti-cheat support at the cost of rebooting.
 
 ---
 
-## 🍎 macOS Apps on Linux
+### Windows on macOS
 
-| Tool | Description | Link |
-|------|-------------|------|
-| **Darling** | A macOS translation layer for Linux — lets you run macOS CLI tools and some binaries. | [darlinghq.org](https://www.darlinghq.org/) |
+| Tool | Type | Description | Link |
+|------|------|-------------|------|
+| **CrossOver** | Translation Layer | Commercial Wine-based solution with D3DMetal/DXMT support and the best macOS app compatibility (paid, free trial). | [codeweavers.com](https://www.codeweavers.com/crossover/) |
+| **Sikarugir** *(formerly Kegworks)* | Translation Layer | Free, actively maintained successor to Wineskin/Kegworks for wrapping Windows apps and games into `.app` bundles with D3DMetal/DXMT/DXVK. | [GitHub](https://github.com/Sikarugir-App/Sikarugir) |
+| **Whisky** | Translation Layer | User-friendly open-source Wine + GPTK wrapper *(note: upstream development has slowed; consider Sikarugir or CrossOver for newer macOS releases)*. | [getwhisky.app](https://getwhisky.app/) · [GitHub mirror](https://github.com/ybmeng/moonshine) |
+| **PlayOnMac (POM)** | Translation Layer | Classic Wine-based launcher for Windows apps and games. | [playonmac.com](https://www.playonmac.com/) |
+| **Pixel Port** | Translation Layer | Focused on running Windows Steam games on Mac. | [pixelport.gg](https://pixelport.gg/) |
+| **Highball** | Translation Layer | Lightweight Wine frontend for Apple Silicon Macs. | [gethighball.com](https://gethighball.com/) |
+| **Parallels Desktop** | Container / VM | Most seamless Windows 11 ARM VM on Apple Silicon with Coherence mode (paid). | [parallels.com](https://www.parallels.com/products/desktop/) |
+| **VMware Fusion** | Container / VM | Free for personal use; supports Windows 11 ARM and x86 VMs. | [broadcom.com](https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion) |
+| **UTM** | Container / VM | Free, open-source QEMU/Apple Virtualization frontend for ARM and x86 Windows VMs. | [mac.getutm.app](https://mac.getutm.app/) |
 
-> ⚠️ Darling is still experimental and best suited for command-line macOS software, not full GUI apps.
-
----
-
-## 🪟 Windows Apps on macOS
-
-| Tool | Description | Link |
-|------|-------------|------|
-| **CrossOver** | Commercial Wine-based solution with strong app compatibility and official support (paid, free trial, 1337x). | [codeweavers.com](https://www.codeweavers.com/crossover/) |
-| **Whisky** | Modern, user-friendly Wine wrapper for macOS built on Wine and Apple's Game Porting Toolkit (free, open source). | [getwhisky.app](https://getwhisky.app/) · [GitHub mirror](https://github.com/ybmeng/moonshine) |
-| **PlayOnMac (POM)** | Wine-based launcher for Windows games and apps, similar to PlayOnLinux. | [playonmac.com](https://www.playonmac.com/) |
-| **Pixel Port** | Play windows games steams on mac | [pixelport.gg](https://pixelport.gg/) |
-| **Highball** | Lightweight Wine frontend for Apple Silicon Macs. | [gethighball.com](https://gethighball.com/) |
-| **Parallels Desktop** | The most seamless macOS VM solution — runs Windows 11 (including ARM builds) with near-native performance (paid). | [parallels.com](https://www.parallels.com/products/desktop/) |
-| **UTM** | Free, open-source QEMU-based VM manager for macOS — great for Windows/Linux VMs on Apple Silicon. | [mac.getutm.app](https://mac.getutm.app/) |
-
-> 💡 **Apple Silicon tip:** Apple's **Game Porting Toolkit (GPTK)**, included with the Command Line Tools, provides a D3DMetal translation layer that dramatically improves Windows gaming performance under Wine.
+> 💡 **Apple Silicon tip:** Apple's **Game Porting Toolkit (D3DMetal)** and open-source **DXMT** translate DirectX 10/11/12 directly to Metal for dramatically better performance under Wine.
 
 ---
 
-## 🐧 Linux Apps on macOS
+### Windows on Android
 
-| Tool | Description | Link |
-|------|-------------|------|
-| **ELFuse** | Runs Linux ELF binaries on macOS via a syscall-translation layer. | [GitHub](https://github.com/sysprog21/elfuse) |
-| **Docker / Podman** | Run Linux containers natively on macOS — the most practical way to use Linux software. | [docker.com](https://www.docker.com/) |
-| **UTM** | Full Linux VMs on Apple Silicon, with excellent performance. | [mac.getutm.app](https://mac.getutm.app/) |
+| Tool | Type | Description | Link |
+|------|------|-------------|------|
+| **Winlator** | Translation + Emulation | Combines Wine with Box86/Box64 (and FEXCore in community forks) plus Turnip/DXVK to run x86/x64 Windows apps and games directly on Android. | [GitHub](https://github.com/brunodev85/winlator) |
+| **MiceWine** | Translation + Emulation | Lightweight Wine + Box64 environment designed specifically for running Windows apps and games on Android. | [GitHub](https://github.com/KreitinnSoftware/MiceWine-Application) |
+| **Mobox** | Translation + Emulation | High-performance Termux-based Wine + Box64/Box86 setup for running PC games on Android. | [GitHub](https://github.com/olegos2/mobox) |
 
 ---
 
-## 🪟 Linux & macOS Apps on Windows
+### Windows on iOS
 
-| Tool | Description | Link |
-|------|-------------|------|
-| **WSL 2** | Microsoft's official Linux subsystem — run real Linux distros (GUI included) directly on Windows. | [Install guide (Microsoft)](https://learn.microsoft.com/en-us/windows/wsl/install) · [Setup gist](https://gist.github.com/djibe/c60f6a055779ad89b5f84f81a2d337f7) |
-| **Cygwin** | Long-standing POSIX compatibility layer providing Linux-like tools on Windows. | [cygwin.com](https://www.cygwin.com/) |
-| **MSYS2** | Modern POSIX environment with the `pacman` package manager — the go-to for building native Windows software with Unix tooling. | [msys2.org](https://www.msys2.org/) |
-| **Darling** | Run macOS CLI applications on Windows via WSL 2. | [WSL build guide](https://docs.darlinghq.org/wsl-build.html) |
+| Tool | Type | Description | Link |
+|------|------|-------------|------|
+| **UTM / UTM SE** | Emulation / VM | Runs full x86/x64 and ARM Windows VMs on iPhone and iPad (UTM SE runs without JIT from the App Store; full UTM with JIT via sideloading is much faster). | [getutm.app](https://getutm.app/) |
+
+---
+
+### Windows on BSD
+
+| Tool | Type | Description | Link |
+|------|------|-------------|------|
+| **Wine on FreeBSD** | Translation Layer | First-class Wine package (`wine`, `wine-proton`) with WoW64 support for running 32-bit and 64-bit Windows apps directly on FreeBSD. | [FreeBSD Wiki](https://wiki.freebsd.org/Wine) |
+| **bhyve** | Container / VM | FreeBSD's native type-2 hypervisor; runs Windows guests cleanly with UEFI and GPU passthrough. | [FreeBSD Handbook](https://docs.freebsd.org/en/books/handbook/virtualization/#virtualization-host-bhyve) |
+
+---
+
+### Legacy Windows (Win16 & DOS)
+
+| Tool | Type | Description | Link |
+|------|------|-------------|------|
+| **OTVDM (WineVDM)** | Translation Layer | Runs 16-bit Windows (Win 3.1 / Win95-era) apps natively on 64-bit Windows. | [GitHub](https://github.com/otya128/winevdm) |
+| **DOSBox-X** | Emulation | Accurate DOS and Windows 3.x/9x emulator for Linux, Windows, and macOS. | [dosbox-x.com](https://dosbox-x.com/) |
+| **DOSEMU2** | Container / VM | Fast virtualized DOS environment for Linux. | [GitHub](https://github.com/dosemu2/dosemu2) |
+
+---
+
+## 🐧 Linux Apps on Other OSes
+
+### Linux on Windows
+
+| Tool | Type | Description | Link |
+|------|------|-------------|------|
+| **WSL 2** | Container / VM | Microsoft's official lightweight Linux VM subsystem with full GUI app (WSLg) and GPU compute support. | [Microsoft Docs](https://learn.microsoft.com/en-us/windows/wsl/install) · [Setup gist](https://gist.github.com/djibe/c60f6a055779ad89b5f84f81a2d337f7) |
+| **MSYS2** | Translation Layer | Modern POSIX environment with Arch's `pacman` package manager — ideal for Unix dev tooling on Windows. | [msys2.org](https://www.msys2.org/) |
+| **Cygwin** | Translation Layer | Long-standing POSIX compatibility DLL providing GNU/Linux CLI tools on Windows. | [cygwin.com](https://www.cygwin.com/) |
+
+---
+
+### Linux on macOS
+
+| Tool | Type | Description | Link |
+|------|------|-------------|------|
+| **ELFuse** | Translation Layer | Runs Linux ELF binaries on macOS via a syscall-translation layer. | [GitHub](https://github.com/sysprog21/elfuse) |
+| **Docker / Podman / OrbStack** | Container / VM | Run Linux containers and lightweight Linux VMs seamlessly on macOS. | [docker.com](https://www.docker.com/) · [podman.io](https://podman.io/) |
+| **UTM** | Container / VM | Full Linux desktop and server VMs at near-native speed on Apple Silicon. | [mac.getutm.app](https://mac.getutm.app/) |
+
+---
+
+### Linux on Android
+
+| Tool | Type | Description | Link |
+|------|------|-------------|------|
+| **Termux** | Native Userland | Full Linux CLI environment and package ecosystem running natively on Android's Linux kernel (no root required). | [GitHub](https://github.com/termux/termux-app) |
+| **proot-distro + Termux-X11** | Container / Translation | Runs full Linux distros (Arch, Debian, Ubuntu, Fedora) with GPU-accelerated X11/Wayland desktops inside Termux. | [GitHub](https://github.com/termux/proot-distro) |
+| **Android Linux Terminal (AVF)** | Container / VM | Built-in Debian VM powered by the Android Virtualization Framework on supported Android 15/16+ devices. | [Android Docs](https://source.android.com/docs/core/virtualization) |
+
+---
+
+### Linux on iOS
+
+| Tool | Type | Description | Link |
+|------|------|-------------|------|
+| **iSH** | Emulation + Translation | Runs an Alpine Linux shell on iOS using usermode x86 emulation and syscall translation (available on the App Store). | [GitHub](https://github.com/ish-app/ish) |
+| **a-Shell** | Native Userland | Native iOS terminal providing Unix/Linux utilities, Python, Lua, C/C++ (via WebAssembly), and TeX locally. | [GitHub](https://github.com/holzschu/a-shell) |
+| **UTM / UTM SE** | Emulation / VM | Boots full ARM64 or x86_64 Linux distributions on iPhone and iPad. | [getutm.app](https://getutm.app/) |
+
+---
+
+### Linux on BSD & Unix
+
+| Tool | Type | Description | Link |
+|------|------|-------------|------|
+| **FreeBSD Linuxulator** | Translation Layer | In-kernel Linux ABI compatibility layer that runs unmodified Linux ELF binaries natively on FreeBSD. | [FreeBSD Handbook](https://docs.freebsd.org/en/books/handbook/linuxemu/) |
+| **NetBSD `compat_linux`** | Translation Layer | In-kernel Linux syscall translation layer for NetBSD. | [NetBSD Manual](https://man.netbsd.org/compat_linux.8) |
+| **illumos LX-Branded Zones** | Translation Layer | Runs Linux userlands natively inside Solaris/illumos zones (SmartOS, OmniOS) via in-kernel syscall translation. | [illumos / SmartOS Docs](https://docs.smartos.org/) |
+
+---
+
+## 🍎 macOS Apps on Other OSes
+
+### macOS on Linux & Windows
+
+| Tool | Type | Description | Link |
+|------|------|-------------|------|
+| **Darling** | Translation Layer | Wine-style translation layer for running macOS Mach-O binaries on Linux (and on Windows via WSL 2). Best for CLI tools; GUI support is experimental. | [darlinghq.org](https://www.darlinghq.org/) · [WSL guide](https://docs.darlinghq.org/wsl-build.html) |
+| **OSX-KVM / Docker-OSX** | Container / VM | Scripts and container setups to run full macOS VMs under KVM/QEMU on Linux (note Apple's EULA regarding Apple-branded hardware). | [GitHub (OSX-KVM)](https://github.com/kholia/OSX-KVM) |
+
+---
+
+### macOS on iOS
+
+| Tool | Type | Description | Link |
+|------|------|-------------|------|
+| **Henge** | Translation Layer | Experimental project for running macOS apps and environments on iOS devices. | [GitHub](https://github.com/Leviidev/Henge) |
+| **UTM** | Emulation / VM | Emulates older PowerPC / Intel macOS builds on iPad and iPhone via QEMU. | [getutm.app](https://getutm.app/) |
+
+---
+
+### Classic Mac OS (System 1–9)
+
+| Tool | Type | Description | Link |
+|------|------|-------------|------|
+| **SheepShaver & Basilisk II** | Emulation | Run PowerPC (Mac OS 7.5–9.0.4) and 68k (System 7–8.1) Classic Mac OS apps on Linux, Windows, and macOS. | [GitHub (macemu)](https://github.com/kanjitalk755/macemu) |
+| **Infinite Mac** | Emulation (Web) | Instant browser-based Classic Mac OS and NeXTSTEP environments. | [infinitemac.org](https://infinitemac.org/) |
+
+---
+
+## 🤖 Android Apps on Other OSes
+
+### Android on Linux
+
+| Tool | Type | Description | Link |
+|------|------|-------------|------|
+| **Waydroid** | Container | Runs a full LineageOS-based Android system inside Linux namespaces with direct GPU acceleration and Wayland window integration. | [GitHub](https://github.com/waydroid/waydroid) |
+| **Android Translation Layer (ATL)** | Translation Layer | Runs Android APKs directly as native Linux desktop apps without booting a full Android container. | [GitLab](https://gitlab.com/android_translation_layer/android_translation_layer) |
+| **Android Studio AVD / Genymotion** | Container / VM | Official and developer-focused QEMU-based Android virtual devices. | [Android Developers](https://developer.android.com/studio) · [Genymotion](https://www.genymotion.com/) |
+
+---
+
+### Android on Windows
+
+| Tool | Type | Description | Link |
+|------|------|-------------|------|
+| **WSABuilds** | Container / VM | Community-maintained Windows Subsystem for Android (WSA) builds for Windows 10/11 with Google Play Store, Magisk/KernelSU, and ARM translation (`libhoudini`). | [GitHub](https://github.com/MustardChef/WSABuilds) |
+| **Google Play Games on PC** | Container / VM | Official Google runtime for running Android games natively on Windows. | [play.google.com](https://play.google.com/googleplaygames) |
+| **BlueStacks / LDPlayer / MuMu** | Container / VM | Gaming-oriented Android emulators with keyboard/controller mapping. | [bluestacks.com](https://www.bluestacks.com/) |
+
+---
+
+### Android on macOS
+
+| Tool | Type | Description | Link |
+|------|------|-------------|------|
+| **BlueStacks Air** | Container / VM | Free, native Apple Silicon ARM64 Android player with Vulkan acceleration and Google Play support. | [bluestacks.com](https://www.bluestacks.com/mac) |
+| **MuMuPlayer for Mac** | Container / VM | Native Apple Silicon Android emulator with multi-instance support and APK sideloading (free trial, paid). | [mumuplayer.com](https://www.mumuplayer.com/mac/) |
+| **Android Studio Emulator** | Container / VM | Official free Android emulator supporting both Apple Silicon and Intel Macs. | [Android Developers](https://developer.android.com/studio) |
+| **Genymotion Desktop** | Container / VM | QEMU-based Android emulator supporting Apple Silicon and Intel Macs (free for personal use). | [genymotion.com](https://www.genymotion.com/) |
+
+---
+
+### Android on iOS
+
+| Tool | Type | Description | Link |
+|------|------|-------------|------|
+| **Husk** | Translation Layer + Emulation | Runs 64-bit Android APKs directly on iOS via a native compatibility layer (C library, ART, GL/Vulkan, audio) with a LineageOS QEMU fallback — plus experimental PS4 support. | [GitHub](https://github.com/Leviidev/Husk) |
+| **Andarium** | Container / VM | Runs a standalone LineageOS Android environment directly on modern iPhones and iPads with Metal/Vulkan GPU support and APK sideloading (no jailbreak required). | [andarium.net](https://andarium.net/) |
+
+---
+
+## 📱 iOS Apps on Other OSes
+
+### iOS on Android
+
+| Tool | Type | Description | Link |
+|------|------|-------------|------|
+| **iDroid** | Translation Layer | Runs unmodified ARM64 iOS natively inside an Android app without root or CPU emulation — `ikernel` translates XNU/Mach syscalls and maps Metal to Vulkan. | [GitHub](https://github.com/tiann/iDroid) |
+| **touchHLE** | Emulation (HLE) | High-level emulator written in Rust for running early 32-bit iOS (iPhone OS 2.x–4.x) games natively on ARM64 Android. | [GitHub](https://github.com/touchHLE/touchHLE) |
+
+---
+
+### iOS on macOS
+
+| Tool | Type | Description | Link |
+|------|------|-------------|------|
+| **Native Apple Silicon** | Native | M-series Macs run supported App Store iOS/iPadOS apps directly out of the box. | Built into macOS |
+| **PlayCover** | Translation / Wrapper | Sideloads decrypted `.ipa` iOS apps and games onto Apple Silicon Macs with full keyboard, mouse, and controller keymapping. | [GitHub](https://github.com/PlayCover/PlayCover) |
+| **touchHLE** | Emulation (HLE) | Runs classic 32-bit iPhone OS 2.x–4.x `.ipa` games on modern macOS. | [GitHub](https://github.com/touchHLE/touchHLE) |
+
+---
+
+### iOS on Windows & Linux
+
+| Tool | Type | Description | Link |
+|------|------|-------------|------|
+| **touchHLE** | Emulation (HLE) | High-level emulator for early 32-bit iOS games (official x64 Windows binaries; build from source on x64/ARM64 Linux). | [GitHub](https://github.com/touchHLE/touchHLE) |
+
+> ⚠️ Modern 64-bit iOS apps on x86 Windows/Linux remain extremely limited due to Apple's proprietary frameworks and FairPlay encryption; most modern cross-OS work targets ARM64 hosts (macOS / Android).
+
+---
+
+## 😈 BSD & 🏛️ Unix Compatibility
+
+| Tool | Target / Host | Type | Description | Link |
+|------|---------------|------|-------------|------|
+| **FreeBSD Linuxulator** | Linux → FreeBSD | Translation Layer | Kernel-level Linux binary execution on FreeBSD (supports Ubuntu/Rocky userlands, Steam, and Linux GPU drivers). | [FreeBSD Handbook](https://docs.freebsd.org/en/books/handbook/linuxemu/) |
+| **NetBSD `compat_*`** | Linux / SunOS / FreeBSD → NetBSD | Translation Layer | NetBSD's multi-OS binary emulation framework for foreign Unix/Linux ELF binaries. | [NetBSD Manual](https://man.netbsd.org/compat_linux.8) |
+| **illumos LX Zones** | Linux → illumos / Solaris | Translation Layer | Runs unmodified Linux binaries inside isolated Solaris-lineage zones. | [SmartOS Docs](https://docs.smartos.org/) |
+| **OpenBSD `vmd` / `vmm`** | Linux / BSD → OpenBSD | Container / VM | OpenBSD's minimal, security-hardened native hypervisor. | [OpenBSD FAQ](https://www.openbsd.org/faq/faq16.html) |
+| **plan9port** | Plan 9 → Linux / BSD / macOS | Native Port | Runs Plan 9 from Bell Labs userland tools (`rc`, `acme`, `plumber`, `9p`) natively on Unix-like OSes. | [9fans.github.io](https://9fans.github.io/plan9port/) |
+| **HyClone** | Haiku (BeOS) → Linux | Translation Layer | Wine-style compatibility layer for running Haiku x86_64 binaries directly on Linux. | [GitHub](https://github.com/trungnt2910/hyclone) |
+
+---
+
+## 🎮 PlayStation (PS1 · PS2 · PS3 · PS4 · PSP · Vita)
+
+| System | Tool | Type | Platforms | Description | Link |
+|--------|------|------|-----------|-------------|------|
+| **PS1 (PSX)** | **DuckStation** | Emulation | Win · Linux · macOS · Android | Fast, highly accurate PS1 emulator with PGXP, upscaling, and Vulkan/Metal renderers. | [GitHub](https://github.com/stenzek/duckstation) |
+| **PS2** | **PCSX2** | Emulation | Win · Linux · macOS | Mature PS2 emulator with near-complete library compatibility and hardware upscaling. | [GitHub](https://github.com/PCSX2/pcsx2) |
+| **PS2** | **PS2Recomp** | Recompilation | Win · Linux | Experimental static recompiler that converts PS2 MIPS R5900 ELF binaries into native C++ PC ports. | [GitHub](https://github.com/ran-j/PS2Recomp) |
+| **PS3** | **RPCS3** | Emulation | Win · Linux · macOS · FreeBSD | Open-source PS3 emulator and debugger running the majority of the PS3 catalog. | [GitHub](https://github.com/RPCS3/rpcs3) |
+| **PS4** | **shadPS4** | Emulation / HLE | Win · Linux · macOS · FreeBSD | Fast-moving C++ PS4 emulator/HLE capable of running major 3D titles including *Bloodborne*. | [GitHub](https://github.com/shadps4-emu/shadPS4) |
+| **PSP** | **PPSSPP** | Emulation | Win · Linux · macOS · Android · iOS | Gold-standard PSP emulator with high-resolution rendering and cross-platform support. | [GitHub](https://github.com/hrydgard/ppsspp) |
+| **PS Vita** | **Vita3K** | Emulation (HLE) | Win · Linux · macOS · Android | Experimental PlayStation Vita emulator supporting commercial games and homebrew. | [GitHub](https://github.com/Vita3K/Vita3K) |
+
+---
+
+## 🟢 Xbox (Original · 360 · One)
+
+| System | Tool | Type | Platforms | Description | Link |
+|--------|------|------|-----------|-------------|------|
+| **Original Xbox** | **xemu** | Emulation | Win · Linux · macOS | Low-level Original Xbox emulator built on QEMU with system link and high-res rendering. | [GitHub](https://github.com/xemu-project/xemu) |
+| **Xbox 360** | **Xenia Canary** | Emulation | Win · Linux | Experimental branch of the Xenia Xbox 360 emulator with broad game fixes and patches. | [GitHub](https://github.com/xenia-canary/xenia-canary) |
+| **Xbox 360** | **XenonRecomp** | Recompilation | Win · Linux · macOS | Statically recompiles PowerPC Xbox 360 executables (`.xex`) into native C++ builds (powers *Unleashed Recompiled* and other native ports). | [GitHub](https://github.com/hedge-dev/XenonRecomp) |
+| **Xbox One** | **XWine1** | Translation Layer | Win *(+ Linux/macOS/Android via Wine)* | Translates Xbox One (ERA OS / D3D11.X) calls natively to Windows PCs rather than emulating the x86-64 CPU. | [GitHub](https://github.com/XWine1) |
+
+---
+
+## 🍄 Nintendo (NES → Switch · GB → 3DS)
+
+| System | Tool | Type | Platforms | Description | Link |
+|--------|------|------|-----------|-------------|------|
+| **NES / SNES / GB / GBA / PCE** | **Mesen** | Emulation | Win · Linux · macOS | High-accuracy multi-system emulator for classic 8-bit and 16-bit Nintendo consoles. | [GitHub](https://github.com/SourMesen/Mesen2) |
+| **N64** | **N64Recomp** | Recompilation | Win · Linux · macOS | Statically recompiles N64 MIPS ROMs into native modern C executables with widescreen and high-FPS support (e.g., *Zelda 64: Recompiled*). | [GitHub](https://github.com/N64Recomp/N64Recomp) |
+| **N64 / Multi-Retro** | **ares** | Emulation | Win · Linux · macOS | Accuracy-focused multi-system emulator covering NES, SNES, N64, GB/GBA, and Sega/Sony classics. | [GitHub](https://github.com/ares-emulator/ares) |
+| **GameCube & Wii** | **Dolphin** | Emulation | Win · Linux · macOS · Android | Industry-standard GameCube and Wii emulator with netplay, HD textures, and Vulkan/Metal support. | [GitHub](https://github.com/dolphin-emu/dolphin) |
+| **Wii U** | **Cemu** | Emulation | Win · Linux · macOS | High-performance Wii U emulator with extensive graphic pack support. | [GitHub](https://github.com/cemu-project/Cemu) |
+| **Switch** | **Ryubing** | Emulation | Win · Linux · macOS | Active community continuation of the Ryujinx Nintendo Switch emulator. | [GitHub](https://github.com/Ryubing) · [ryujinx.app](https://ryujinx.app/) |
+| **Switch** | **Eden** | Emulation | Win · Linux · macOS · Android · FreeBSD | Actively maintained Switch emulator derived from the Yuzu/Sudachi lineage (self-hosted — always download only from the official domain). | [eden-emu.dev](https://eden-emu.dev/) |
+| **GB / GBC / GBA** | **mGBA** | Emulation | Win · Linux · macOS · Switch · Vita | Fast, cycle-accurate Game Boy Advance emulator. | [GitHub](https://github.com/mgba-emu/mgba) |
+| **Nintendo DS** | **melonDS** | Emulation | Win · Linux · macOS · Android | Accurate DS/DSi emulator with local Wi-Fi and DSiWare support. | [GitHub](https://github.com/melonDS-emu/melonDS) |
+| **Nintendo 3DS** | **Azahar** | Emulation | Win · Linux · macOS · Android | Open-source 3DS emulator succeeding Citra/Lime3DS. | [GitHub](https://github.com/azahar-emu/azahar) |
+| **iOS Multi-Nintendo** | **Delta** | Emulation | iOS | Polished App Store emulator for NES, SNES, N64, GBC, GBA, and DS on iPhone/iPad. | [faq.deltaemulator.com](https://faq.deltaemulator.com/) |
+
+---
+
+## 🦔 Sega (Master System · Genesis · Saturn · Dreamcast)
+
+| System | Tool | Type | Platforms | Description | Link |
+|--------|------|------|-----------|-------------|------|
+| **Master System / Genesis / CD / 32X** | **ares** | Emulation | Win · Linux · macOS | High-accuracy emulation across Sega's 8-bit and 16-bit hardware (including Sega CD and 32X). | [GitHub](https://github.com/ares-emulator/ares) |
+| **Genesis / Mega Drive** | **BlastEm** | Emulation | Win · Linux · macOS | Cycle-accurate, ultra-low-latency Sega Genesis/Mega Drive emulator. | [retrodev.com](https://www.retrodev.com/blastem/) |
+| **Sega Saturn** | **Ymir** | Emulation | Win · Linux · macOS · FreeBSD | Modern, actively developed Sega Saturn emulator with VRR, rewind, and low-level CD block support. | [GitHub](https://github.com/ymir-emu/Ymir) |
+| **Sega Saturn** | **Mednafen** | Emulation | Win · Linux · BSD | Renowned for high-accuracy Saturn emulation (also available as the Beetle Saturn RetroArch core). | [mednafen.github.io](https://mednafen.github.io/) |
+| **Dreamcast / Naomi / Atomiswave** | **Flycast** | Emulation | Win · Linux · macOS · Android · iOS | Multi-platform Dreamcast and Sega arcade emulator (handles standard Katana and Windows CE Dreamcast titles). | [GitHub](https://github.com/flyinghead/flycast) |
+
+---
+
+## 🔄 Cross-Architecture Translators & Universal Frontends
+
+These building blocks make cross-CPU execution possible when host and guest architectures don't match (e.g., x86_64 binaries on ARM64 Linux/Android/macOS):
+
+| Tool | Type | Description | Link |
+|------|------|-------------|------|
+| **Box64 / Box86** | Emulation / DynaRec | Runs x86_64/x86 Linux binaries (and Wine) on ARM64/RISC-V Linux and Android by wrapping native host libraries. | [GitHub](https://github.com/ptitSeb/box64) |
+| **FEX-Emu** | Emulation / DynaRec | High-speed x86/x86-64 userspace emulator for ARM64 Linux and Android gaming handhelds (backed by Valve). | [GitHub](https://github.com/FEX-Emu/FEX) |
+| **QEMU** | Emulation / VM | Universal full-system and user-mode emulator covering x86, ARM, RISC-V, PowerPC, MIPS, SPARC, and more. | [qemu.org](https://www.qemu.org/) |
+| **RetroArch** | Frontend | Cross-platform libretro frontend unifying dozens of console cores across Windows, Linux, macOS, BSD, Android, and iOS. | [retroarch.com](https://www.retroarch.com/) |
 
 ---
 
@@ -120,34 +399,40 @@ Consider it if you need Windows for work, gaming, or hardware-specific software.
 
 | Your situation | Start with |
 |----------------|------------|
-| Just want to run one Windows `.exe` on Linux | **Bottles** (or **Lutris** for games) |
-| Windows games on Linux | **Steam + Proton**, then **Heroic** / **Lutris** |
-| Microsoft Office / Adobe on Linux | **WinApps** or a **Windows VM** |
-| Windows apps on Apple Silicon Mac | **Whisky** (free) or **CrossOver** / **Parallels** (paid) |
-| Linux tooling on Windows | **WSL 2** |
-| Building Windows software with Unix tools | **MSYS2** |
-| Maximum compatibility, no compromises | **Dual boot** |
+| Run a single Windows `.exe` on Linux | **Bottles** (or **Lutris** / **Steam + Proton** for games) |
+| Microsoft Office / Adobe on Linux | **WinApps**, **WinBoat**, or a **KVM Windows VM** |
+| Windows apps/games on Apple Silicon Mac | **Sikarugir** (free) or **CrossOver** / **Parallels** (paid) |
+| Windows games on Android | **Winlator** or **MiceWine** |
+| Linux tooling on Windows | **WSL 2** (or **MSYS2** for native builds) |
+| Linux desktop/CLI on Android | **Termux + `proot-distro` + Termux-X11** |
+| Linux shell on iOS | **iSH** or **a-Shell** |
+| Android apps on Linux / Windows / Mac | **Waydroid** (Linux) · **WSABuilds** (Windows) · **BlueStacks Air** (Apple Silicon Mac) |
+| Android apps on iOS | **Husk** (fast translation layer) or **Andarium** (full LineageOS) |
+| iOS apps on Android / Mac | **iDroid** (Android) · **PlayCover** (Apple Silicon Mac) · **touchHLE** (32-bit retro iOS) |
+| Linux binaries on FreeBSD | **FreeBSD Linuxulator** |
+| Native-speed retro console ports | **N64Recomp** (N64) · **XenonRecomp** (Xbox 360) · **PS2Recomp** (PS2) |
+| Maximum compatibility, no compromises | **Dual boot** or **KVM with GPU passthrough** |
 
 ---
 
 ## ⚖️ Legal & Ethical Note
 
-- **CrossOver** and **Parallels Desktop** are commercial products. Please purchase a license or use their official free trials — both companies support ongoing development of this ecosystem.
-- Windows itself requires a valid license when run in a VM.
-- Only use software and ROMs you legally own. Piracy is not endorsed by this list.
+- **CrossOver**, **Parallels Desktop**, and **MuMuPlayer for Mac** are commercial products. Please support their developers with a license or official trial.
+- Operating system images (Windows, macOS, console BIOS/firmware, iOS IPSWs) are subject to their respective EULAs.
+- Only use games, ROMs, BIOS dumps, and decrypted apps you legally own. Piracy is not (ig) endorsed by this list.
 
 ---
 
 ## 🤝 Contributing
 
-Found a great tool that's missing? Contributions are welcome!
+Found a translation layer, emulator, or static recompiler that's missing? Contributions are welcome!
 
 1. Fork the repo.
-2. Add your tool in the correct section, keeping alphabetical order where possible.
-3. Include a **short description** and an **official link**.
+2. Add your tool under the matching section (and update the **Master Matrix** if it unlocks a new Host × Guest pair).
+3. Include the **method type**, a **short description**, and an **official link** (verify self-hosted/Forgejo links carefully to avoid fake mirror repos).
 4. Open a pull request.
 
-Please only submit tools that are actively maintained or historically significant.
+Please only submit tools that are actively maintained, groundbreaking, or historically significant.
 
 ---
 
@@ -157,11 +442,12 @@ Please only submit tools that are actively maintained or historically significan
 - [Awesome Wine](https://github.com/Kreyren/awesome-wine)
 - [Awesome macOS](https://github.com/jaywcjlove/awesome-mac)
 - [Awesome Windows](https://github.com/0PandaDEV/awesome-windows)
+- [Awesome Emulators](https://github.com/DerekTurtleRoe/awesome-emulators)
 
 ---
 
 <div align="center">
 
-**⭐ If this list helped you, consider giving it a star!**
+**⭐ If this list helped you run your favorite software anywhere, consider giving it a star!**
 
 </div>
