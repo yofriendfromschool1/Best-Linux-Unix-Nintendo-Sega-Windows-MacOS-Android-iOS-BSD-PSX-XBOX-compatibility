@@ -10,9 +10,9 @@ Whether you're a gamer, a developer, a reverse engineer, or someone who just nee
 
 | Tag | Meaning |
 |-----|---------|
-| **Translation Layer** | Runs guest binaries natively on the host CPU by translating syscalls/APIs (e.g., Wine, Linuxulator, iDroid, XWine1). Near-native speed. |
-| **Recompilation** | Statically translates a binary from one CPU/OS into a native C/C++ executable for modern platforms (e.g., N64Recomp, XenonRecomp, PS2Recomp). |
-| **Emulation** | Simulates guest hardware (CPU/GPU/peripherals) in software or via JIT (e.g., RPCS3, Dolphin, QEMU, Box64). |
+| **Translation Layer** | Runs guest binaries natively on the host CPU by translating syscalls/APIs (e.g., Wine, Linuxulator, iDroid, AnyPS5, XWine1, nxnative). Near-native speed. |
+| **Recompilation** | Statically translates or relinks a binary into a native executable for modern platforms (e.g., N64Recomp, XenonRecomp, PS2Recomp, AnyPS5 relinker). |
+| **Emulation** | Simulates guest hardware (CPU/GPU/peripherals) in software or via JIT (e.g., RPCS3, Dolphin, Eglantine, QEMU, Box64). |
 | **Container / VM** | Runs a guest userland or full kernel inside namespaces or a hypervisor (e.g., Waydroid, WSL 2, KVM, Parallels, UTM). |
 
 ---
@@ -26,10 +26,10 @@ Whether you're a gamer, a developer, a reverse engineer, or someone who just nee
 | **🍎 macOS** | Darling / OSX-KVM | Darling (WSL) / VM | Native | Experimental (QEMU / VM) | Henge / UTM | bhyve / QEMU |
 | **🤖 Android** | Waydroid / ATL | WSABuilds / Play Games PC | BlueStacks Air / MuMu / AVD | Native | Husk / Andarium | Linuxulator + Waydroid / VM |
 | **📱 iOS** | touchHLE (32-bit) | touchHLE (32-bit) | Native (Apple Silicon) / PlayCover / touchHLE | iDroid / touchHLE | Native | — |
-| **😈 BSD / Unix** | QEMU / `plan9port` | WSL 2 / QEMU | `plan9port` / UTM | Termux + QEMU | UTM | Native |
-| **🎮 PlayStation** | DuckStation / PCSX2 / RPCS3 / shadPS4 / PPSSPP / Vita3K | Same as Linux + PS2Recomp | DuckStation / PCSX2 / RPCS3 / shadPS4 / PPSSPP | DuckStation / PPSSPP / Vita3K / NetherSX2 | PPSSPP / RetroArch / Husk (PS4) | FreeBSD builds (shadPS4 / RetroArch / PPSSPP) |
-| **🟢 Xbox** | xemu / Xenia / XenonRecomp / **PengVIn** / **XValkyrie** / XWine1 (Wine) | xemu / Xenia / XenonRecomp / XWine1 / **XCL** / **XValkyrie** / **XSEmu** / **Coroq** / **Kelvaroq** | xemu / XenonRecomp / **MacBox GDK** / **Palmera** / **WinMac** / **VODKA macOS** / **MetalVI** | xemu (experimental) / XWine1 (via Wine) | — | xemu / QEMU |
-| **🍄 Nintendo** | Dolphin / Cemu / Ryubing / Eden / Azahar / N64Recomp | Same as Linux | Dolphin / Cemu / Ryubing / Eden / Azahar | Dolphin / Eden / Azahar / melonDS / mGBA | Delta / Provenance / DolphiniOS | FreeBSD builds (Eden / Dolphin / RetroArch) |
+| **😈 BSD / Unix** | QEMU / `plan9port` / HyClone | WSL 2 / QEMU | `plan9port` / UTM | Termux + QEMU | UTM | Native |
+| **🎮 PlayStation** | DuckStation / PCSX2 / RPCS3 / shadPS4 / AnyPS5 / KytyPS5 / prosper / PPSSPP / Vita3K | Same as Linux + PS2Recomp | DuckStation / PCSX2 / RPCS3 / shadPS4 / KytyPS5 / PPSSPP | DuckStation / PPSSPP / Vita3K / NetherSX2 | PPSSPP / RetroArch / Husk (PS4) | FreeBSD builds (RPCS3 / shadPS4 / RetroArch / PPSSPP) |
+| **🟢 Xbox** | xemu / Xenia / XenonRecomp / PengVIn / XValkyrie / XWine1 (Wine) | xemu / Xenia / XenonRecomp / XWine1 / WinDurango / XCL / XValkyrie / OpenEra / AnyBox / XSEmu / Coroq / Kelvaroq / VODKA | xemu / XenonRecomp / MacBox GDK / Palmera / WinMac / VODKA macOS / MetalVI | xemu (experimental) / XWine1 (via Wine) | — | xemu / QEMU |
+| **🍄 Nintendo** | Dolphin / Cemu / Ryubing / Eden / Eglantine / Lichii / oboromi / Azahar / N64Recomp | Same as Linux | Dolphin / Cemu / Ryubing / Eden / Eglantine / Lichii / nxnative / Azahar | Dolphin / Eden / Eglantine / Banana Native / Swap2-Native / Azahar / melonDS / mGBA | Delta / Provenance / DolphiniOS / nxnative | FreeBSD builds (Eden / Dolphin / RetroArch) |
 | **🦔 Sega** | Flycast / Ymir / ares / BlastEm | Flycast / Ymir / ares / BlastEm | Flycast / Ymir / ares | Flycast / RetroArch | Flycast / Provenance / RetroArch | Ymir / Flycast / RetroArch |
 
 ---
@@ -62,10 +62,10 @@ Whether you're a gamer, a developer, a reverse engineer, or someone who just nee
   - [On Android](#ios-on-android)
   - [On macOS](#ios-on-macos)
   - [On Windows & Linux](#ios-on-windows--linux)
-- [😈 BSD & 🏛️ Unix Compatibility](#-bsd--%EF%B8%8F-unix-compatibility)
-- [🎮 PlayStation (PS1 · PS2 · PS3 · PS4 · PSP · Vita)](#-playstation-ps1--ps2--ps3--ps4--psp--vita)
+- [😈 BSD & Unix Compatibility](#-bsd--unix-compatibility)
+- [🎮 PlayStation (PS1 · PS2 · PS3 · PS4 · PS5 · PSP · Vita)](#-playstation-ps1--ps2--ps3--ps4--ps5--psp--vita)
 - [🟢 Xbox (Original · 360 · One · Series X|S)](#-xbox-original--360--one--series-xs)
-- [🍄 Nintendo (NES → Switch · GB → 3DS)](#-nintendo-nes--switch--gb--3ds)
+- [🍄 Nintendo (NES → Switch 2 · GB → 3DS)](#-nintendo-nes--switch-2--gb--3ds)
 - [🦔 Sega (Master System · Genesis · Saturn · Dreamcast)](#-sega-master-system--genesis--saturn--dreamcast)
 - [🔄 Cross-Architecture Translators & Universal Frontends](#-cross-architecture-translators--universal-frontends)
 - [⚡ Quick Recommendations](#-quick-recommendations)
@@ -116,7 +116,7 @@ Whether you're a gamer, a developer, a reverse engineer, or someone who just nee
 | **Pixel Port** | Translation Layer | Focused on running Windows Steam games on Mac. | [pixelport.gg](https://pixelport.gg/) |
 | **Highball** | Translation Layer | Lightweight Wine frontend for Apple Silicon Macs. | [gethighball.com](https://gethighball.com/) |
 | **Parallels Desktop** | Container / VM | Most seamless Windows 11 ARM VM on Apple Silicon with Coherence mode (paid). | [parallels.com](https://www.parallels.com/products/desktop/) |
-| **VMware Fusion** | Container / VM | Free for personal use; supports Windows 11 ARM and x86 VMs. | [broadcom.com](https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion) |
+| **VMware Fusion** | Container / VM | Free for personal use; supports Windows 11 ARM and x86 VMs. | [vmware.com](https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion) |
 | **UTM** | Container / VM | Free, open-source QEMU/Apple Virtualization frontend for ARM and x86 Windows VMs. | [mac.getutm.app](https://mac.getutm.app/) |
 
 > 💡 **Apple Silicon tip:** Apple's **Game Porting Toolkit (D3DMetal)** and open-source **DXMT** translate DirectX 10/11/12 directly to Metal for dramatically better performance under Wine.
@@ -208,7 +208,7 @@ Whether you're a gamer, a developer, a reverse engineer, or someone who just nee
 |------|------|-------------|------|
 | **FreeBSD Linuxulator** | Translation Layer | In-kernel Linux ABI compatibility layer that runs unmodified Linux ELF binaries natively on FreeBSD. | [FreeBSD Handbook](https://docs.freebsd.org/en/books/handbook/linuxemu/) |
 | **NetBSD `compat_linux`** | Translation Layer | In-kernel Linux syscall translation layer for NetBSD. | [NetBSD Manual](https://man.netbsd.org/compat_linux.8) |
-| **illumos LX-Branded Zones** | Translation Layer | Runs Linux userlands natively inside Solaris/illumos zones (SmartOS, OmniOS) via in-kernel syscall translation. | [illumos / SmartOS Docs](https://docs.smartos.org/) |
+| **illumos LX-Branded Zones** | Translation Layer | Runs Linux userlands natively inside Solaris/illumos zones (SmartOS, OmniOS) via in-kernel syscall translation. | [SmartOS Docs](https://docs.smartos.org/) |
 
 ---
 
@@ -219,7 +219,7 @@ Whether you're a gamer, a developer, a reverse engineer, or someone who just nee
 | Tool | Type | Description | Link |
 |------|------|-------------|------|
 | **Darling** | Translation Layer | Wine-style translation layer for running macOS Mach-O binaries on Linux (and on Windows via WSL 2). Best for CLI tools; GUI support is experimental. | [darlinghq.org](https://www.darlinghq.org/) · [WSL guide](https://docs.darlinghq.org/wsl-build.html) |
-| **OSX-KVM / Docker-OSX** | Container / VM | Scripts and container setups to run full macOS VMs under KVM/QEMU on Linux (note Apple's EULA regarding Apple-branded hardware). | [GitHub (OSX-KVM)](https://github.com/kholia/OSX-KVM) |
+| **OSX-KVM** | Container / VM | Scripts and setups to run full macOS VMs under KVM/QEMU on Linux (note Apple's EULA regarding Apple-branded hardware). | [GitHub](https://github.com/kholia/OSX-KVM) |
 
 ---
 
@@ -314,7 +314,7 @@ Whether you're a gamer, a developer, a reverse engineer, or someone who just nee
 
 ---
 
-## 😈 BSD & 🏛️ Unix Compatibility
+## 😈 BSD & Unix Compatibility
 
 | Tool | Target / Host | Type | Description | Link |
 |------|---------------|------|-------------|------|
@@ -327,7 +327,9 @@ Whether you're a gamer, a developer, a reverse engineer, or someone who just nee
 
 ---
 
-## 🎮 PlayStation (PS1 · PS2 · PS3 · PS4 · PSP · Vita)
+## 🎮 PlayStation (PS1 · PS2 · PS3 · PS4 · PS5 · PSP · Vita)
+
+### PS1 · PS2 · PS3 · PS4 · PSP · PS Vita
 
 | System | Tool | Type | Platforms | Description | Link |
 |--------|------|------|-----------|-------------|------|
@@ -338,6 +340,17 @@ Whether you're a gamer, a developer, a reverse engineer, or someone who just nee
 | **PS4** | **shadPS4** | Emulation / HLE | Win · Linux · macOS · FreeBSD | Fast-moving C++ PS4 emulator/HLE capable of running major 3D titles including *Bloodborne*. | [GitHub](https://github.com/shadps4-emu/shadPS4) |
 | **PSP** | **PPSSPP** | Emulation | Win · Linux · macOS · Android · iOS | Gold-standard PSP emulator with high-resolution rendering and cross-platform support. | [GitHub](https://github.com/hrydgard/ppsspp) |
 | **PS Vita** | **Vita3K** | Emulation (HLE) | Win · Linux · macOS · Android | Experimental PlayStation Vita emulator supporting commercial games and homebrew. | [GitHub](https://github.com/Vita3K/Vita3K) |
+
+### PlayStation 5 (Prospero) — Translation Layers, Relinkers & Emulators
+
+Because the PS5 runs standard x86-64 (AMD Zen 2) code with an RDNA 2 GPU, modern PS5-to-PC tools avoid CPU emulation altogether — statically relinking or loading decrypted ELF/SELF modules natively while reimplementing `libkernel`/PRX libraries and recompiling shaders to Vulkan SPIR-V.
+
+| Tool | Type | Platforms | Description | Link |
+|------|------|-----------|-------------|------|
+| **AnyPS5** | Recompilation + Translation Layer | Win · Linux *(relinker also builds on macOS)* | Automatic PS5 executable relinker and host PRX shim library — converts decrypted PS5 dumps into native Windows/Linux executables with RDNA 2 → SPIR-V shader recompilation and DualSense support. | [GitHub](https://github.com/boykopovar/AnyPS5) · [anyps5.gg](https://anyps5.gg/) |
+| **KytyPS5** | Translation Layer / Emulation | Win · Linux · macOS *(Rosetta 2 + MoltenVK)* | Actively developed C++ PlayStation 5 translation layer built on a heavily modified Kyty with a Vulkan 1.3 backend and Qt 6 launcher. | [GitHub](https://github.com/KytyPS5/KytyPS5) |
+| **prosper** | Translation Layer | Linux · Windows | Clean-room user-space PS5 (Prospero) → PC compatibility layer — native x86-64 execution, SELF/ELF NID linker, HLE system libraries, and AGC/PM4 → Vulkan 1.4 shader recompilation. | [GitHub](https://github.com/mattias800/prosper) |
+| **shadPS5 / shadLauncher5** | Emulation / Launcher | Win · Linux | Early-stage experimental PS5 emulator and Qt proof-of-concept launcher from the shadPS4 ecosystem. | [GitHub](https://github.com/shadps5-emu) |
 
 ---
 
@@ -351,6 +364,7 @@ Whether you're a gamer, a developer, a reverse engineer, or someone who just nee
 | **Xbox 360** | **Xenia Canary** | Emulation | Win · Linux | Experimental branch of the Xenia Xbox 360 emulator with broad game fixes and patches. | [GitHub](https://github.com/xenia-canary/xenia-canary) |
 | **Xbox 360** | **XenonRecomp** | Recompilation | Win · Linux · macOS | Statically recompiles PowerPC Xbox 360 executables (`.xex`) into native C++ builds (powers *Unleashed Recompiled* and other native ports). | [GitHub](https://github.com/hedge-dev/XenonRecomp) |
 | **Xbox One** | **XWine1** | Translation Layer | Win *(+ Linux/macOS/Android via Wine)* | Translates Xbox One (ERA OS / D3D11.X) calls natively to Windows PCs rather than emulating the x86-64 CPU. | [GitHub](https://github.com/XWine1) |
+| **Xbox One** | **WinDurango** | Translation Layer | Windows | Open-source Xbox One ERA translation layer implementing Xbox WinRT, KernelX, and D3D11.X via UWP. | [GitHub](https://github.com/WinDurango/WinDurango) |
 
 ### Xbox Series X|S (GDK) — General Translation Layers & Launchers
 
@@ -360,8 +374,10 @@ Because Xbox Series X|S runs x86-64 code on a trimmed Windows GDK stack, these p
 |------|------|-----------|-------------|------|
 | **XboxCompatLayer (XCL)** | Translation Layer | Windows | General-purpose Xbox Series compatibility layer — runs console x86-64 code natively, reimplements GDK system libraries, and recompiles RDNA 2 shaders to DXIL. | [GitHub](https://github.com/Sicaduj/XboxCompatLayer) |
 | **XValkyrie** | Translation Layer | Win · Linux | C++20 Xbox One (Durango) & Series X|S (Scarlett) translation layer and shader translator (`d3d12_xs`, `xgameruntime`, `kernelx`). | [GitHub](https://github.com/sammwyy/xvalkyrie) |
+| **OpenEra** | Translation Layer | Windows | Open-source compatibility layer and runtime environment for running Xbox One / Series X|S (Era / GameCore) titles natively on Windows. | [GitHub](https://github.com/PlutonusDev/OpenEra) |
+| **AnyBox** | Translation Layer | Windows | Companion to AnyPS5 — C++20 Xbox Series X|S compatibility layer sharing AnyPS5's RDNA shader recompiler *(archived read-only Nov 2026; early research stage)*. | [GitHub](https://github.com/boykopovar/AnyBox) |
 | **XSEmu** | Launcher | Windows | Unified Windows launcher for Xbox Series X|S (GDK) titles and external runners with Series X/S profiles, shader precompilation, and save management *(built-in XCL core discontinued Dec 2026)*. | [GitHub](https://github.com/zortos293/XSEmu) |
-| **Americas Launcher** | Launcher | Windows | Multi-runner manager for installing, updating, and configuring GDK runners (Coroq, VODKA, VODKA-RDNA, Darner, etc.) from one interface. | [GitHub](https://github.com/isaac-btw/AmericasLauncher) |
+| **Americas Launcher** | Launcher | Windows | Multi-runner manager for installing, updating, and configuring GDK runners (Coroq, VODKA, VODKA-RDNA, etc.) from one interface. | [GitHub](https://github.com/isaac-btw/AmericasLauncher) |
 
 ### Xbox Series X|S — Windows & Linux Runners (PortWatch Ecosystem)
 
@@ -370,9 +386,9 @@ Because Xbox Series X|S runs x86-64 code on a trimmed Windows GDK stack, these p
 | Tool | Type | Platforms | Description | Link |
 |------|------|-----------|-------------|------|
 | **PengVIn** | Translation Layer | Linux (AMD RDNA 2–4) | Native Linux Xbox Series X|S runner — executes x86-64 binaries directly on Linux with custom `pengvin-hle` + Linux Win32 layers, rendering via Vulkan on patched Mesa/AMDGPU. | [Radicle](https://radicle.network/nodes/iris.radicle.network/rad:z2K8fticzSEZb5PF9YDFk2GHY3V3b) · [AUR](https://aur.archlinux.org/packages/pengvin-git) |
-| **Coroq** | Translation Layer | Windows | Active Rust / Direct3D 12 fork of Kelvaroq (by InternalEXE) with its own launcher, display/graphics settings, and script-hook support (installable via Americas Launcher). | [Americas Launcher](https://github.com/isaac-btw/AmericasLauncher) · [PortWatch VI](https://github.com/4lwayz/portwatch-vi) |
-| **Kelvaroq** | Translation Layer | Windows | Open-source (GPL-3.0) Rust + D3D12 Xbox Series compatibility engine and launcher for NVIDIA RTX, AMD RX 6000+, and Intel Arc *(archived final release `v0.3.1-test.46`; succeeded by forks like Coroq)*. | [GitHub](https://github.com/fablinoo/kelvaroq) |
-| **VODKA / VODKA-RDNA** | Translation Layer | Windows | High-performance D3D12 GDK runners forked from `larp` (`VODKA` targets NVIDIA RTX; `VODKA-RDNA` targets AMD RX 6000–9000 with FSR). Moved off GitHub to `git.gtahub.st` / managed via Americas Launcher. | [PortWatch VI](https://github.com/4lwayz/portwatch-vi) · [Americas Launcher](https://github.com/isaac-btw/AmericasLauncher) |
+| **Coroq** | Translation Layer | Windows | Active Rust / Direct3D 12 fork of Kelvaroq with its own launcher, display/graphics settings, and script-hook support (installable via Americas Launcher). | [Americas Launcher](https://github.com/isaac-btw/AmericasLauncher) · [PortWatch VI](https://github.com/4lwayz/portwatch-vi) |
+| **Kelvaroq** | Translation Layer | Windows | Open-source (GPL-3.0) Rust + D3D12 Xbox Series compatibility engine and launcher for NVIDIA RTX, AMD RX 6000+, and Intel Arc *(archived final release; succeeded by forks like Coroq)*. | [GitHub](https://github.com/fablinoo/kelvaroq) |
+| **VODKA / VODKA-RDNA** | Translation Layer | Windows | High-performance D3D12 GDK runners forked from `larp` (`VODKA` targets NVIDIA RTX; `VODKA-RDNA` targets AMD RX 6000–9000 with FSR). Hosted off GitHub / managed via Americas Launcher. | [PortWatch VI](https://github.com/4lwayz/portwatch-vi) · [Americas Launcher](https://github.com/isaac-btw/AmericasLauncher) |
 | **LarpCity (`larp`)** | Translation Layer | Win · Linux (Proton) | GPL-3.0 Xbox Series-to-Windows D3D12 compatibility layer featuring hot drawn-pipeline residency to cut stutters on 16–32 GB systems. Distributed via Radicle P2P (`rad:z2nvNqdyYH5xcH1zYiBKDdUS7C2cn`). | [PortWatch VI](https://github.com/4lwayz/portwatch-vi) |
 
 ### Xbox Series X|S — Apple Silicon macOS Runners (MetalWatch Ecosystem)
@@ -393,9 +409,12 @@ These projects combine **Rosetta 2** (x86-64 → ARM64) with RDNA 2-to-Metal sha
 |----------|----------------|-------------|------|
 | **PortWatch VI** | Windows & Linux | Live community scoreboard tracking and benchmarking Xbox Series GDK compatibility layers and recompilation builds (PengVIn, VODKA, Coroq, Kelvaroq, LarpCity, etc.). | [GitHub](https://github.com/4lwayz/portwatch-vi) |
 | **MetalWatch VI** | Apple Silicon macOS | M1–M6 FPS benchmark database, setup playbook, and log analyzer for running Xbox Series GDK titles on Macs. | [metalwatch-vi.github.io](https://metalwatch-vi.github.io/) |
+
 ---
 
-## 🍄 Nintendo (NES → Switch · GB → 3DS)
+## 🍄 Nintendo (NES → Switch 2 · GB → 3DS)
+
+### Classic Consoles, Handhelds & Switch 1
 
 | System | Tool | Type | Platforms | Description | Link |
 |--------|------|------|-----------|-------------|------|
@@ -404,12 +423,26 @@ These projects combine **Rosetta 2** (x86-64 → ARM64) with RDNA 2-to-Metal sha
 | **N64 / Multi-Retro** | **ares** | Emulation | Win · Linux · macOS | Accuracy-focused multi-system emulator covering NES, SNES, N64, GB/GBA, and Sega/Sony classics. | [GitHub](https://github.com/ares-emulator/ares) |
 | **GameCube & Wii** | **Dolphin** | Emulation | Win · Linux · macOS · Android | Industry-standard GameCube and Wii emulator with netplay, HD textures, and Vulkan/Metal support. | [GitHub](https://github.com/dolphin-emu/dolphin) |
 | **Wii U** | **Cemu** | Emulation | Win · Linux · macOS | High-performance Wii U emulator with extensive graphic pack support. | [GitHub](https://github.com/cemu-project/Cemu) |
-| **Switch** | **Ryubing** | Emulation | Win · Linux · macOS | Active community continuation of the Ryujinx Nintendo Switch emulator. | [GitHub](https://github.com/Ryubing) · [ryujinx.app](https://ryujinx.app/) |
-| **Switch** | **Eden** | Emulation | Win · Linux · macOS · Android · FreeBSD | Actively maintained Switch emulator derived from the Yuzu/Sudachi lineage (self-hosted — always download only from the official domain). | [eden-emu.dev](https://eden-emu.dev/) |
+| **Switch 1** | **Ryubing** | Emulation | Win · Linux · macOS | Active community continuation of the Ryujinx Nintendo Switch emulator. | [GitHub](https://github.com/Ryubing) · [ryujinx.app](https://ryujinx.app/) |
+| **Switch 1** | **Eden** | Emulation | Win · Linux · macOS · Android · FreeBSD | Actively maintained Switch emulator derived from the Yuzu/Sudachi lineage (self-hosted — always download only from the official domain). | [eden-emu.dev](https://eden-emu.dev/) |
 | **GB / GBC / GBA** | **mGBA** | Emulation | Win · Linux · macOS · Switch · Vita | Fast, cycle-accurate Game Boy Advance emulator. | [GitHub](https://github.com/mgba-emu/mgba) |
 | **Nintendo DS** | **melonDS** | Emulation | Win · Linux · macOS · Android | Accurate DS/DSi emulator with local Wi-Fi and DSiWare support. | [GitHub](https://github.com/melonDS-emu/melonDS) |
 | **Nintendo 3DS** | **Azahar** | Emulation | Win · Linux · macOS · Android | Open-source 3DS emulator succeeding Citra/Lime3DS. | [GitHub](https://github.com/azahar-emu/azahar) |
 | **iOS Multi-Nintendo** | **Delta** | Emulation | iOS | Polished App Store emulator for NES, SNES, N64, GBC, GBA, and DS on iPhone/iPad. | [faq.deltaemulator.com](https://faq.deltaemulator.com/) |
+
+### Nintendo Switch 2 — Emulators & Native ARM64 Compatibility Layers
+
+> ⚠️ Switch 2 emulation is very fast-moving and experimental. Always download directly from official GitHub Releases (beware lookalike domains such as fake `.org` mirrors).
+
+| Tool | Type | Platforms | Description | Link |
+|------|------|-----------|-------------|------|
+| **Eglantine** | Emulation | Win · Linux · macOS · Android | Primary open-source Nintendo Switch 2 emulator derived from Eden, yuzu, and Sudachi — runs major titles like *Mario Kart World* and *Splatoon Raiders* on desktop GPUs. | [GitHub](https://github.com/Eglantine-Community/Eglantine) |
+| **Lichii** | Emulation | Win · Linux · macOS | Experimental Switch 1/2 fork of Eglantine/Eden merging community renderer fixes and game-specific patches *(download from GitHub Releases only)*. | [GitHub](https://github.com/zortos293/Lichii) |
+| **Orchid** | Emulation | Win · Linux | Independent Switch 2 emulator fork focused specifically on AMD RDNA 2+ GPU and shader fixes. | [GitHub](https://github.com/MythosOfs/Orchid) |
+| **oboromi** | Emulation | Win · Linux · macOS | Clean-room proof-of-concept Switch 2 emulator written in Rust with a Qt 6 frontend (AArch64 homebrew, NUP loader, and Horizon OS foundation). | [GitHub](https://github.com/0xNikilite/oboromi) |
+| **nxnative** | Translation Layer + Rewriter | macOS (Apple Silicon) · iOS · iPadOS | Runs Switch 1 & Switch 2 ARM64 code natively on Apple chips (no CPU emulation) — rewrites NSO binaries into native `.app`/`.ipa` bundles with Horizon HLE and NVN → Metal. | [GitHub](https://github.com/seedds/nxnative) |
+| **Banana Native / Swap2-Native** | Translation Layer + Rewriter | Android (Snapdragon ARM64, 12–16 GB RAM) | Android ports of `nxnative` — execute Switch 2 ARM64 code directly on Android CPUs and rebuild NVN (including task/mesh shaders) on Vulkan. | [Banana Native](https://github.com/Zhangbu/BananaNative) · [Swap2-Native](https://github.com/mamcjr/Swap2-Native) |
+| **wichforks** | Guide / Tracker | All | Community use-case guide comparing Switch 2 emulator forks and native ports by GPU, OS, and specific game. | [GitHub](https://github.com/riyadhHDA/wichforks) |
 
 ---
 
@@ -453,18 +486,21 @@ These building blocks make cross-CPU execution possible when host and guest arch
 | Android apps on iOS | **Husk** (fast translation layer) or **Andarium** (full LineageOS) |
 | iOS apps on Android / Mac | **iDroid** (Android) · **PlayCover** (Apple Silicon Mac) · **touchHLE** (32-bit retro iOS) |
 | Linux binaries on FreeBSD | **FreeBSD Linuxulator** |
-| Native-speed retro console ports | **N64Recomp** (N64) · **XenonRecomp** (Xbox 360) · **PS2Recomp** (PS2) |
-| Maximum compatibility, no compromises | **Dual boot** or **KVM with GPU passthrough** |
-| Xbox Series X|S (GDK) games on Windows | **XCL** / **XValkyrie** (general) or **Americas Launcher** + **Coroq** / **VODKA** (check **PortWatch VI**) |
+| PlayStation 5 games on PC | **AnyPS5** (native relinker), **KytyPS5**, or **prosper** |
+| Xbox Series X|S (GDK) games on Windows | **XCL** / **XValkyrie** / **OpenEra** (general) or **Americas Launcher** + **Coroq** / **VODKA** (check **PortWatch VI**) |
 | Xbox Series X|S (GDK) games on Linux | **PengVIn** (AMD RDNA 2–4 native Vulkan) or **XValkyrie** |
 | Xbox Series X|S (GDK) games on Apple Silicon Mac | **MacBox GDK**, **Palmera**, or **WinMac** (check **MetalWatch VI** for your M-chip) |
+| Nintendo Switch 2 games on PC / Mac / Android | **Eglantine** / **Lichii** / **Orchid** (PC) · **nxnative** (Mac/iOS) · **Banana Native / Swap2-Native** (Android) |
+| Native-speed retro console ports | **N64Recomp** (N64) · **XenonRecomp** (Xbox 360) · **PS2Recomp** (PS2) |
+| Maximum compatibility, no compromises | **Dual boot** or **KVM with GPU passthrough** |
+
 ---
 
 ## ⚖️ Legal & Ethical Note
 
 - **CrossOver**, **Parallels Desktop**, and **MuMuPlayer for Mac** are commercial products. Please support their developers with a license or official trial.
 - Operating system images (Windows, macOS, console BIOS/firmware, iOS IPSWs) are subject to their respective EULAs.
-- Only use games, ROMs, BIOS dumps, and decrypted apps you legally own. Piracy is not (ig) endorsed by this list.
+- Only use games, ROMs, BIOS dumps, and decrypted apps you legally own. Piracy is not endorsed by this list.
 
 ---
 
@@ -474,7 +510,7 @@ Found a translation layer, emulator, or static recompiler that's missing? Contri
 
 1. Fork the repo.
 2. Add your tool under the matching section (and update the **Master Matrix** if it unlocks a new Host × Guest pair).
-3. Include the **method type**, a **short description**, and an **official link** (verify self-hosted/Forgejo links carefully to avoid fake mirror repos).
+3. Include the **method type**, a **short description**, and an **official link** (verify self-hosted, Radicle, and GitHub Releases links carefully to avoid fake mirror sites).
 4. Open a pull request.
 
 Please only submit tools that are actively maintained, groundbreaking, or historically significant.
