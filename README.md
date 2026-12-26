@@ -28,7 +28,7 @@ Whether you're a gamer, a developer, a reverse engineer, or someone who just nee
 | **📱 iOS** | touchHLE (32-bit) | touchHLE (32-bit) | Native (Apple Silicon) / PlayCover / touchHLE | iDroid / touchHLE | Native | — |
 | **😈 BSD / Unix** | QEMU / `plan9port` | WSL 2 / QEMU | `plan9port` / UTM | Termux + QEMU | UTM | Native |
 | **🎮 PlayStation** | DuckStation / PCSX2 / RPCS3 / shadPS4 / PPSSPP / Vita3K | Same as Linux + PS2Recomp | DuckStation / PCSX2 / RPCS3 / shadPS4 / PPSSPP | DuckStation / PPSSPP / Vita3K / NetherSX2 | PPSSPP / RetroArch / Husk (PS4) | FreeBSD builds (shadPS4 / RetroArch / PPSSPP) |
-| **🟢 Xbox** | xemu / Xenia / XenonRecomp / XWine1 (Wine) | xemu / Xenia / XenonRecomp / XWine1 | xemu / XenonRecomp | xemu (experimental) / XWine1 (via Wine) | — | xemu / QEMU |
+| **🟢 Xbox** | xemu / Xenia / XenonRecomp / **PengVIn** / **XValkyrie** / XWine1 (Wine) | xemu / Xenia / XenonRecomp / XWine1 / **XCL** / **XValkyrie** / **XSEmu** / **Coroq** / **Kelvaroq** | xemu / XenonRecomp / **MacBox GDK** / **Palmera** / **WinMac** / **VODKA macOS** / **MetalVI** | xemu (experimental) / XWine1 (via Wine) | — | xemu / QEMU |
 | **🍄 Nintendo** | Dolphin / Cemu / Ryubing / Eden / Azahar / N64Recomp | Same as Linux | Dolphin / Cemu / Ryubing / Eden / Azahar | Dolphin / Eden / Azahar / melonDS / mGBA | Delta / Provenance / DolphiniOS | FreeBSD builds (Eden / Dolphin / RetroArch) |
 | **🦔 Sega** | Flycast / Ymir / ares / BlastEm | Flycast / Ymir / ares / BlastEm | Flycast / Ymir / ares | Flycast / RetroArch | Flycast / Provenance / RetroArch | Ymir / Flycast / RetroArch |
 
@@ -64,7 +64,7 @@ Whether you're a gamer, a developer, a reverse engineer, or someone who just nee
   - [On Windows & Linux](#ios-on-windows--linux)
 - [😈 BSD & 🏛️ Unix Compatibility](#-bsd--%EF%B8%8F-unix-compatibility)
 - [🎮 PlayStation (PS1 · PS2 · PS3 · PS4 · PSP · Vita)](#-playstation-ps1--ps2--ps3--ps4--psp--vita)
-- [🟢 Xbox (Original · 360 · One)](#-xbox-original--360--one)
+- [🟢 Xbox (Original · 360 · One · Series X|S)](#-xbox-original--360--one--series-xs)
 - [🍄 Nintendo (NES → Switch · GB → 3DS)](#-nintendo-nes--switch--gb--3ds)
 - [🦔 Sega (Master System · Genesis · Saturn · Dreamcast)](#-sega-master-system--genesis--saturn--dreamcast)
 - [🔄 Cross-Architecture Translators & Universal Frontends](#-cross-architecture-translators--universal-frontends)
@@ -341,7 +341,9 @@ Whether you're a gamer, a developer, a reverse engineer, or someone who just nee
 
 ---
 
-## 🟢 Xbox (Original · 360 · One)
+## 🟢 Xbox (Original · 360 · One · Series X|S)
+
+### Original Xbox · Xbox 360 · Xbox One
 
 | System | Tool | Type | Platforms | Description | Link |
 |--------|------|------|-----------|-------------|------|
@@ -350,6 +352,47 @@ Whether you're a gamer, a developer, a reverse engineer, or someone who just nee
 | **Xbox 360** | **XenonRecomp** | Recompilation | Win · Linux · macOS | Statically recompiles PowerPC Xbox 360 executables (`.xex`) into native C++ builds (powers *Unleashed Recompiled* and other native ports). | [GitHub](https://github.com/hedge-dev/XenonRecomp) |
 | **Xbox One** | **XWine1** | Translation Layer | Win *(+ Linux/macOS/Android via Wine)* | Translates Xbox One (ERA OS / D3D11.X) calls natively to Windows PCs rather than emulating the x86-64 CPU. | [GitHub](https://github.com/XWine1) |
 
+### Xbox Series X|S (GDK) — General Translation Layers & Launchers
+
+Because Xbox Series X|S runs x86-64 code on a trimmed Windows GDK stack, these projects execute console binaries natively while translating `D3D12.X` / `XGameRuntime` APIs and recompiling RDNA 2 shaders.
+
+| Tool | Type | Platforms | Description | Link |
+|------|------|-----------|-------------|------|
+| **XboxCompatLayer (XCL)** | Translation Layer | Windows | General-purpose Xbox Series compatibility layer — runs console x86-64 code natively, reimplements GDK system libraries, and recompiles RDNA 2 shaders to DXIL. | [GitHub](https://github.com/Sicaduj/XboxCompatLayer) |
+| **XValkyrie** | Translation Layer | Win · Linux | C++20 Xbox One (Durango) & Series X|S (Scarlett) translation layer and shader translator (`d3d12_xs`, `xgameruntime`, `kernelx`). | [GitHub](https://github.com/sammwyy/xvalkyrie) |
+| **XSEmu** | Launcher | Windows | Unified Windows launcher for Xbox Series X|S (GDK) titles and external runners with Series X/S profiles, shader precompilation, and save management *(built-in XCL core discontinued Dec 2026)*. | [GitHub](https://github.com/zortos293/XSEmu) |
+| **Americas Launcher** | Launcher | Windows | Multi-runner manager for installing, updating, and configuring GDK runners (Coroq, VODKA, VODKA-RDNA, Darner, etc.) from one interface. | [GitHub](https://github.com/isaac-btw/AmericasLauncher) |
+
+### Xbox Series X|S — Windows & Linux Runners (PortWatch Ecosystem)
+
+> ⚠️ Many title-driven GDK runners face frequent GitHub DMCA takedowns and distribute via **Radicle** (P2P Git), self-hosted mirrors, or launcher managers. Always check **PortWatch VI** for active repositories and avoid unofficial repack sites.
+
+| Tool | Type | Platforms | Description | Link |
+|------|------|-----------|-------------|------|
+| **PengVIn** | Translation Layer | Linux (AMD RDNA 2–4) | Native Linux Xbox Series X|S runner — executes x86-64 binaries directly on Linux with custom `pengvin-hle` + Linux Win32 layers, rendering via Vulkan on patched Mesa/AMDGPU. | [Radicle](https://radicle.network/nodes/iris.radicle.network/rad:z2K8fticzSEZb5PF9YDFk2GHY3V3b) · [AUR](https://aur.archlinux.org/packages/pengvin-git) |
+| **Coroq** | Translation Layer | Windows | Active Rust / Direct3D 12 fork of Kelvaroq (by InternalEXE) with its own launcher, display/graphics settings, and script-hook support (installable via Americas Launcher). | [Americas Launcher](https://github.com/isaac-btw/AmericasLauncher) · [PortWatch VI](https://github.com/4lwayz/portwatch-vi) |
+| **Kelvaroq** | Translation Layer | Windows | Open-source (GPL-3.0) Rust + D3D12 Xbox Series compatibility engine and launcher for NVIDIA RTX, AMD RX 6000+, and Intel Arc *(archived final release `v0.3.1-test.46`; succeeded by forks like Coroq)*. | [GitHub](https://github.com/fablinoo/kelvaroq) |
+| **VODKA / VODKA-RDNA** | Translation Layer | Windows | High-performance D3D12 GDK runners forked from `larp` (`VODKA` targets NVIDIA RTX; `VODKA-RDNA` targets AMD RX 6000–9000 with FSR). Moved off GitHub to `git.gtahub.st` / managed via Americas Launcher. | [PortWatch VI](https://github.com/4lwayz/portwatch-vi) · [Americas Launcher](https://github.com/isaac-btw/AmericasLauncher) |
+| **LarpCity (`larp`)** | Translation Layer | Win · Linux (Proton) | GPL-3.0 Xbox Series-to-Windows D3D12 compatibility layer featuring hot drawn-pipeline residency to cut stutters on 16–32 GB systems. Distributed via Radicle P2P (`rad:z2nvNqdyYH5xcH1zYiBKDdUS7C2cn`). | [PortWatch VI](https://github.com/4lwayz/portwatch-vi) |
+
+### Xbox Series X|S — Apple Silicon macOS Runners (MetalWatch Ecosystem)
+
+These projects combine **Rosetta 2** (x86-64 → ARM64) with RDNA 2-to-Metal shader translation, wave64-to-SIMD32 lowering, and unified memory on M1–M5 Macs.
+
+| Tool | Type | Description | Link |
+|------|------|-------------|------|
+| **MacBox GDK** | Translation Layer | General-purpose Xbox Series X|S (GDK) compatibility layer for Apple Silicon with a native Metal backend, MetalFX temporal upscaling, and wave64-to-SIMD32 compute translation. | [GitHub](https://github.com/0xjohnnydev/macbox-gdk) |
+| **Palmera** | Translation Layer | Apple Silicon GDK runtime built on MacBox GDK adding 4K MetalFX scaling, ray tracing, and optimized RDNA 2 shader lowering. | [GitHub](https://github.com/maxritter/palmera) |
+| **WinMac** | Translation Layer | User-friendly macOS runner (`WinMac.app`) translating Xbox Series GDK titles via Rosetta 2, Wine, and native Metal / D3DMetal with runtime ray-tracing translation. | [GitHub](https://github.com/sahib453/WinMac) |
+| **VODKA for macOS** | Translation Layer | Runs unpacked Xbox Series GDK titles on Apple Silicon via Wine, Apple D3DMetal, and CrossArch + ARM64EC with hardware ray tracing. | [GitHub](https://github.com/mathiash98/vodka-macos) |
+| **MetalVI** | Translation Layer | Experimental Rust research runtime translating `D3D12.X` straight into its own Metal renderer with zero-copy unified memory (no D3DMetal). | [GitHub](https://github.com/Aoody743/MetalVI) |
+
+### Xbox Series X|S Trackers & Compatibility Databases
+
+| Resource | Platform Focus | Description | Link |
+|----------|----------------|-------------|------|
+| **PortWatch VI** | Windows & Linux | Live community scoreboard tracking and benchmarking Xbox Series GDK compatibility layers and recompilation builds (PengVIn, VODKA, Coroq, Kelvaroq, LarpCity, etc.). | [GitHub](https://github.com/4lwayz/portwatch-vi) |
+| **MetalWatch VI** | Apple Silicon macOS | M1–M6 FPS benchmark database, setup playbook, and log analyzer for running Xbox Series GDK titles on Macs. | [metalwatch-vi.github.io](https://metalwatch-vi.github.io/) |
 ---
 
 ## 🍄 Nintendo (NES → Switch · GB → 3DS)
@@ -412,7 +455,9 @@ These building blocks make cross-CPU execution possible when host and guest arch
 | Linux binaries on FreeBSD | **FreeBSD Linuxulator** |
 | Native-speed retro console ports | **N64Recomp** (N64) · **XenonRecomp** (Xbox 360) · **PS2Recomp** (PS2) |
 | Maximum compatibility, no compromises | **Dual boot** or **KVM with GPU passthrough** |
-
+| Xbox Series X|S (GDK) games on Windows | **XCL** / **XValkyrie** (general) or **Americas Launcher** + **Coroq** / **VODKA** (check **PortWatch VI**) |
+| Xbox Series X|S (GDK) games on Linux | **PengVIn** (AMD RDNA 2–4 native Vulkan) or **XValkyrie** |
+| Xbox Series X|S (GDK) games on Apple Silicon Mac | **MacBox GDK**, **Palmera**, or **WinMac** (check **MetalWatch VI** for your M-chip) |
 ---
 
 ## ⚖️ Legal & Ethical Note
@@ -443,6 +488,7 @@ Please only submit tools that are actively maintained, groundbreaking, or histor
 - [Awesome macOS](https://github.com/jaywcjlove/awesome-mac)
 - [Awesome Windows](https://github.com/0PandaDEV/awesome-windows)
 - [Awesome Emulators](https://github.com/DerekTurtleRoe/awesome-emulators)
+- [Awesome GTA 6 Reverse Engineering & GDK Runners](https://github.com/Ahmet-Dedeler/awesome-gta6-reverse-engineering)
 
 ---
 
